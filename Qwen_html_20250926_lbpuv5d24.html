@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HiFi音乐 - 无损音乐下载专家</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 导航栏 */
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(to right, #ff8a00, #da1b60);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff8a00;
+        }
+
+        /* 主要内容区 */
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+            background: url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1280&q=80') no-repeat center center/cover;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 1rem;
+        }
+
+        .search-box button {
+            padding: 15px 30px;
+            background: linear-gradient(to right, #ff8a00, #da1b60);
+            color: white;
+            border: none;
+            border-radius: 0 50px 50px 0;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover {
+            background: linear-gradient(to right, #ff9a2e, #e62d71);
+        }
+
+        /* 特色功能 */
+        .features {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #ff8a00, #da1b60);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ff8a00;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* 音乐分类 */
+        .categories {
+            padding: 80px 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            height: 250px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover {
+            transform: scale(1.05);
+        }
+
+        .category-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .category-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        /* 热门音乐 */
+        .popular {
+            padding: 80px 0;
+        }
+
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .music-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .music-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .music-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .music-info {
+            padding: 20px;
+        }
+
+        .music-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .music-info p {
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        .music-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quality-tag {
+            background: linear-gradient(to right, #ff8a00, #da1b60);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .download-btn {
+            background: linear-gradient(to right, #00c9ff, #92fe9d);
+            color: #000;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 201, 255, 0.4);
+        }
+
+        /* 页脚 */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 50px 0 20px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #ff8a00;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ff8a00;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box input, .search-box button {
+                width: 100%;
+                border-radius: 50px;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-icon">🎵</div>
+                    <h1>HiFi音乐</h1>
+                </div>
+                <div class="nav-links">
+                    <a href="#">首页</a>
+                    <a href="#">无损音乐</a>
+                    <a href="#">排行榜</a>
+                    <a href="#">分类</a>
+                    <a href="#">会员</a>
+                    <a href="#">关于我们</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主要内容区 -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>享受无损音质的音乐盛宴</h2>
+            <p>HiFi音乐提供海量高品质无损音乐下载，支持FLAC、WAV、APE等多种无损格式，为您带来极致听觉体验</p>
+            <div class="search-box">
+                <input type="text" placeholder="搜索歌手、歌曲或专辑...">
+                <button>搜索音乐</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特色功能 -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">我们的特色</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>无损音质</h3>
+                    <p>提供FLAC、WAV、APE等无损格式，保证原始录音品质，还原最真实的音乐细节</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎵</div>
+                    <h3>海量曲库</h3>
+                    <p>超过1000万首无损音乐，涵盖流行、古典、摇滚、电子等多种音乐类型</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>安全下载</h3>
+                    <p>所有音乐均经过版权认证，安全可靠，保护用户权益，放心下载</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>高速下载</h3>
+                    <p>采用CDN加速技术，提供多线路高速下载，节省您的宝贵时间</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 音乐分类 -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">音乐分类</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1494232410401-ad00d5433cfa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="流行音乐" class="category-img">
+                    <div class="category-overlay">
+                        <h3>流行音乐</h3>
+                        <p>最新最热流行歌曲</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="古典音乐" class="category-img">
+                    <div class="category-overlay">
+                        <h3>古典音乐</h3>
+                        <p>经典交响乐与室内乐</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="摇滚乐" class="category-img">
+                    <div class="category-overlay">
+                        <h3>摇滚乐</h3>
+                        <p>经典与现代摇滚</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="电子音乐" class="category-img">
+                    <div class="category-overlay">
+                        <h3>电子音乐</h3>
+                        <p>舞曲与电子合成音乐</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 热门音乐 -->
+    <section class="popular">
+        <div class="container">
+            <h2 class="section-title">热门无损音乐</h2>
+            <div class="music-grid">
+                <div class="music-card">
+                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="音乐封面" class="music-img">
+                    <div class="music-info">
+                        <h3>夜曲</h3>
+                        <p>周杰伦</p>
+                        <div class="music-meta">
+                            <span class="quality-tag">FLAC 无损</span>
+                            <button class="download-btn">下载</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="music-card">
+                    <img src="https://images.unsplash.com/photo-1494232410401-ad00d5433cfa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="音乐封面" class="music-img">
+                    <div class="music-info">
+                        <h3>青花瓷</h3>
+                        <p>周杰伦</p>
+                        <div class="music-meta">
+                            <span class="quality-tag">FLAC 无损</span>
+                            <button class="download-btn">下载</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="music-card">
+                    <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="音乐封面" class="music-img">
+                    <div class="music-info">
+                        <h3>演员</h3>
+                        <p>薛之谦</p>
+                        <div class="music-meta">
+                            <span class="quality-tag">FLAC 无损</span>
+                            <button class="download-btn">下载</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="music-card">
+                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="音乐封面" class="music-img">
+                    <div class="music-info">
+                        <h3>告白气球</h3>
+                        <p>周杰伦</p>
+                        <div class="music-meta">
+                            <span class="quality-tag">FLAC 无损</span>
+                            <button class="download-btn">下载</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="music-card">
+                    <img src="https://images.unsplash.com/photo-1494232410401-ad00d5433cfa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="音乐封面" class="music-img">
+                    <div class="music-info">
+                        <h3>体面</h3>
+                        <p>于文文</p>
+                        <div class="music-meta">
+                            <span class="quality-tag">FLAC 无损</span>
+                            <button class="download-btn">下载</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="music-card">
+                    <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="音乐封面" class="music-img">
+                    <div class="music-info">
+                        <h3>平凡之路</h3>
+                        <p>朴树</p>
+                        <div class="music-meta">
+                            <span class="quality-tag">FLAC 无损</span>
+                            <button class="download-btn">下载</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>HiFi音乐</h3>
+                    <p>专业无损音乐下载平台，致力于为音乐爱好者提供最高品质的音乐体验。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">首页</a></li>
+                        <li><a href="#">无损音乐</a></li>
+                        <li><a href="#">排行榜</a></li>
+                        <li><a href="#">会员中心</a></li>
+                        <li><a href="#">帮助中心</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>音乐分类</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">流行音乐</a></li>
+                        <li><a href="#">古典音乐</a></li>
+                        <li><a href="#">摇滚乐</a></li>
+                        <li><a href="#">电子音乐</a></li>
+                        <li><a href="#">爵士乐</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul class="footer-links">
+                        <li>客服邮箱: service@hifimusic.com</li>
+                        <li>商务合作: business@hifimusic.com</li>
+                        <li>客服热线: 400-123-4567</li>
+                        <li>工作时间: 周一至周日 9:00-21:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 HiFi音乐. 保留所有权利. 本网站仅供学习交流使用.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
